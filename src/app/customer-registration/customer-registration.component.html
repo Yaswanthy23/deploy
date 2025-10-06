@@ -1,0 +1,89 @@
+<div class="form-wrapper">
+    <form [formGroup]="customerForm" (ngSubmit)="onSubmit()" class="form-card">
+  
+      <h2>Customer Registration</h2>
+  
+     
+      <label>Username</label>
+      <input formControlName="username" type="text" placeholder="Enter username" />
+      <div class="error" *ngIf="f['username']?.touched && f['username']?.errors">
+        <small *ngIf="f['username']?.errors?.['required']">Username is required</small>
+        <small *ngIf="f['username']?.errors?.['minlength']">Min 6 characters</small>
+      </div>
+  
+     
+      <label>Password</label>
+      <input formControlName="password" type="password" placeholder="Enter password" />
+      <div class="error" *ngIf="f['password']?.touched && f['password']?.errors">
+        <small *ngIf="f['password']?.errors?.['required']">Password is required</small>
+        <small *ngIf="f['password']?.errors?.['pattern']">
+          Must have uppercase, lowercase, number, special char, min 8 characters
+        </small>
+      </div>
+  
+      
+      <div class="row">
+        <div>
+          <label>First Name</label>
+          <input formControlName="firstname" type="text" placeholder="First name" />
+          <div class="error" *ngIf="f['firstname']?.touched && f['firstname']?.errors">
+            <small>First name is required</small>
+          </div>
+        </div>
+        <br>
+        <div>
+          <label>Last Name</label>
+          <input formControlName="lastname" type="text" placeholder="Last name" />
+          <div class="error" *ngIf="f['lastname']?.touched && f['lastname']?.errors">
+            <small>Last name is required</small>
+          </div>
+        </div>
+      </div>
+  
+    
+      <label>Email</label>
+      <input formControlName="email" type="email" placeholder="Enter email" />
+      <div class="error" *ngIf="f['email']?.touched && f['email']?.errors">
+        <small *ngIf="f['email']?.errors?.['required']">Email is required</small>
+        <small *ngIf="f['email']?.errors?.['email']">Invalid email format</small>
+      </div>
+  
+
+      <label>Phone</label>
+      <input formControlName="phone" type="text" placeholder="Enter phone number" maxlength="10" minlength="10" />
+      <div class="error" *ngIf="f['phone']?.touched && f['phone']?.errors">
+        <small *ngIf="f['phone']?.errors?.['required']">Phone is required</small>
+        <small *ngIf="f['phone']?.errors?.['pattern']">Enter 10 digits</small>
+      </div>
+  
+    
+      <label>Address</label>
+      <input formControlName="address" type="text" placeholder="Enter address" />
+      <div class="row">
+        <div>
+          <label>City</label>
+          <input formControlName="city" type="text" placeholder="City" />
+        </div>
+        <br>
+        <div>
+          <label>State</label>
+          <input formControlName="state" type="text" placeholder="State" />
+        </div>
+      </div>
+  
+      
+      <label>Code</label>
+      <input formControlName="code" type="text" placeholder="Enter code" />
+  
+    
+      <label>SSN</label>
+      <input formControlName="ssn" type="text" placeholder="Enter SSN" />
+      <div class="error" *ngIf="f['ssn']?.touched && f['ssn']?.errors">
+        <small *ngIf="f['ssn']?.errors?.['required']">SSN is required</small>
+        <small *ngIf="f['ssn']?.errors?.['pattern']">SSN must be exactly 12 digits</small>
+      </div>
+  
+   
+      <button type="submit" [disabled]="customerForm.invalid">Register</button>
+    </form>
+  </div>

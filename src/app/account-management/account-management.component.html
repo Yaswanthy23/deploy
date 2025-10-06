@@ -1,0 +1,95 @@
+<app-manager-nav-bar></app-manager-nav-bar>
+
+<div class="container my-4">
+    <div class="card shadow user-card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 text-white">Account Management</h4>
+        <button class="btn btn-light btn-sm add-btn" (click)="addCoustomer()">
+          <i class="bi bi-person-plus"></i> Add Account
+        </button>
+      </div>
+  
+
+      <div class="p-3 d-flex justify-content-end">
+        <input type="number"
+               [(ngModel)]="searchTerm"
+               
+               placeholder="Search by Customer ID"
+               class="form-control search-input">
+        <button class="btn btn-light btn-sm add-btn" (click)="getaccounts()">
+          <i class="bi bi-person-plus"></i> search 
+        </button>     
+      </div>
+  
+    
+      <div class="card-body table-responsive">
+        <table *ngIf="!selectedUser" class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Account_ID</th>
+              <th>Customer_ID</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Date of Creation</th>
+              <th>Balance</th>
+              <th class="text-center">Modify</th>
+              <th class="text-center">Transaction History</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of paginatedUsers">
+              <td>{{ user.account_id }}</td>
+              <td>{{ user.cust_id }}</td>
+              <td>{{ user.type }}</td>
+              <td>{{ user.status }}</td>
+              <td>{{ user.date }}</td>
+              <td>{{ user.balance }}</td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-primary me-2" (click)="modifyUser(user)">
+                  <i class="bi bi-pencil-square"></i> Modify
+                </button>
+              </td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-danger" (click)="transactions(user)">
+                  <i class="bi bi-person-x"></i> Transaction_history
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="paginatedUsers.length === 0">
+              <td colspan="10" class="text-center text-muted">No users found</td>
+            </tr>
+          </tbody>
+        </table>
+      
+        
+        <div *ngIf="selectedUser" class="card p-3 mt-3 shadow-sm">
+          <h5>Edit Account status</h5>
+          <form (ngSubmit)="UpdateAccountStatus()" #editForm="ngForm">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Status</label>
+                <select
+                  class="form-control"
+                  id="type"
+                  name="type"
+                  [(ngModel)]="selectedUser.type"
+                  required
+                  
+                  >
+                  <option value="" disabled selected>Select Account status</option>
+                  <option value="ACTIVE">Active</option>
+                  <option value="FROZEN">Frozen</option>
+                  <option value="INACTIVE">Inactive</option>
+                </select>
+              </div>
+            </div>
+      
+            <button type="submit" class="btn btn-success" [disabled]="editForm.invalid " >
+              Submit
+            </button>
+            <button type="button" class="btn btn-secondary ms-2" (click)="cancelEdit()">
+              Cancel
+            </button>
+          </form>
+        </div>
+      </div>

@@ -1,0 +1,75 @@
+.container {
+    
+  color:black;
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 25px 25px;
+  background:rgb(123, 182, 179);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: black;
+}
+
+
+label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: black;
+}
+
+
+input,
+select {
+  
+  width: 95%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+
+input:focus,
+select:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+.text-danger {
+  font-size: 13px;
+  margin-top: 4px;
+  color: #e74c3c;
+}
+
+
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  background: #0766cc;
+  color: white;
+  font-weight: 600;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  background: #0056b3;
+}

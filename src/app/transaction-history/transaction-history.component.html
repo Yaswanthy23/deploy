@@ -1,0 +1,50 @@
+<div class="p-4 bg-white shadow rounded">
+  <h2 class="text-xl font-bold mb-4">Transaction History</h2>
+
+  <div *ngIf="loading" class="text-gray-600">Loading transactions...</div>
+
+  <table *ngIf="!loading && transactions.length"
+         class="table-auto w-full border-collapse border border-gray-200">
+    <thead>
+      <tr class="bg-gray-100 text-left">
+        <th class="p-2 border">ID</th>
+        <th class="p-2 border">From Account</th>
+        <th class="p-2 border">To Account</th>
+        <th class="p-2 border">Amount</th>
+        <th class="p-2 border">Type</th>
+        <th class="p-2 border">Status</th>
+        <th class="p-2 border">Description</th>
+        <th class="p-2 border">Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tx of transactions" class="hover:bg-gray-50">
+        <td class="p-2 border">{{ tx.transactionId }}</td>
+        <td class="p-2 border">
+          {{ tx.from_acc_id === -1 ? 'Cash' : tx.from_acc_id }}
+        </td>
+        <td class="p-2 border">
+          {{ tx.to_acc_id === -1 ? 'Cash' : tx.to_acc_id }}
+        </td>
+        <td class="p-2 border">{{ tx.amount | currency:'INR':'symbol' }}</td>
+        <td class="p-2 border">{{ tx.transactiontype }}</td>
+        <td class="p-2 border">
+          <span [ngClass]="{
+            'text-green-600': tx.status==='COMPLETED',
+            'text-yellow-600': tx.status==='PENDING',
+            'text-red-600': tx.status==='FAILED'
+          }">
+            {{ tx.status }}
+          </span>
+        </td>
+        <td class="p-2 border">{{ tx.description }}</td>
+        <td class="p-2 border">{{ tx.transaction_time | date:'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && !transactions.length" class="text-gray-500">
+    No transactions found.
+  </div>
+  <!--<button class="edit-btn" (click)="reset()">Ok</button> -->
+</div>

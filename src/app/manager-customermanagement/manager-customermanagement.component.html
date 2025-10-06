@@ -1,0 +1,116 @@
+<app-manager-nav-bar></app-manager-nav-bar>
+
+<div class="container my-4">
+    <div class="card shadow user-card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 text-white">Customer Management</h4>
+        <button class="btn btn-light btn-sm add-btn" (click)="addCoustomer()">
+          <i class="bi bi-person-plus"></i> Add Customer
+        </button>
+      </div>
+  
+
+      <div class="p-3 d-flex justify-content-end">
+        <input type="text"
+               [(ngModel)]="searchTerm"
+               (input)="filterUsers()"
+               placeholder="Search by SSN, FIRSTNAME, LASTNAME"
+               class="form-control search-input">
+      </div>
+  
+    
+      <div class="card-body table-responsive">
+        <table *ngIf="!selectedUser" class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>User_ID</th>
+              <th>Customer_ID</th>
+              <th>SSN</th>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Address</th>
+              <th>City</th>
+              <th>State</th>
+              <th>PostalCode</th>
+              <th>User_status</th>
+              <th class="text-center">Modify</th>
+              <th class="text-center">Active & Inactive</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of paginatedUsers">
+              <td>{{ user.user_id }}</td>
+              <td>{{ user.c_id }}</td>
+              <td>{{ user.ssn }}</td>
+              <td>{{ user.firstname }}</td>
+              <td>{{ user.lastname }}</td>
+              <td>{{ user.address }}</td>
+              <td>{{ user.city }}</td>
+              <td>{{ user.state }}</td>
+              <td>{{ user.postelCode }}</td>
+              <td>{{ user.status }}</td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-primary me-2" (click)="modifyUser(user)">
+                  <i class="bi bi-pencil-square"></i> Modify
+                </button>
+              </td>
+              <td *ngIf="user.status" class="text-center">
+                <button class="btn btn-sm btn-outline-danger" (click)="makeInactive(user)">
+                  <i class="bi bi-person-x"></i> Inactive
+                </button>
+              </td>
+              <td *ngIf="!user.status" class="text-center">
+                <button class="btn btn-sm btn-outline-danger" (click)="Active(user) ">
+                  <i class="bi bi-person-x"></i> Active
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="paginatedUsers.length === 0">
+              <td colspan="10" class="text-center text-muted">No users found</td>
+            </tr>
+          </tbody>
+        </table>
+      
+        <!-- Edit User Form -->
+        <div *ngIf="selectedUser" class="card p-3 mt-3 shadow-sm">
+          <h5>Edit User</h5>
+          <form (ngSubmit)="submitEdit()" #editForm="ngForm">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Address</label>
+                <input type="text" class="form-control"
+                       [(ngModel)]="selectedUser.address"
+                       name="address" required />
+              </div>
+      
+              <div class="col-md-6 mb-3">
+                <label class="form-label">State</label>
+                <input type="text" class="form-control"
+                       [(ngModel)]="selectedUser.state"
+                       name="state" required />
+              </div>
+      
+              <div class="col-md-6 mb-3">
+                <label class="form-label">City</label>
+                <input type="email" class="form-control"
+                       [(ngModel)]="selectedUser.city"
+                       name="city" required />
+              </div>
+      
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Postal Code</label>
+                <input type="text" class="form-control"
+                       [(ngModel)]="selectedUser.postelCode"
+                       name="postelCode" />
+              </div>
+            </div>
+      
+            <button type="submit" class="btn btn-success" [disabled]="editForm.invalid">
+              Submit
+            </button>
+            <button type="button" class="btn btn-secondary ms-2" (click)="cancelEdit()">
+              Cancel
+            </button>
+          </form>
+        </div>
+      </div>

@@ -1,0 +1,94 @@
+<app-customer-nav-bar></app-customer-nav-bar>
+<div class="transaction-container">
+    <h2>Make a Transaction</h2>
+  
+    <form #txnForm="ngForm" (ngSubmit)="onSubmit(txnForm)">
+      
+      <!-- Transaction Type -->
+      <div class="form-group">
+        <label for="type">Transaction Type</label>
+        <select id="type" name="type" [(ngModel)]="transaction.type" #type="ngModel" required>
+          <option value="" disabled selected>Select Transaction Type</option>
+          <option value="TRANSFER">Transfer</option>
+        </select>
+        <small class="error" *ngIf="type.invalid && type.touched">
+          Please select a transaction type.
+        </small>
+      </div>
+  
+      <!-- From Account (Dropdown instead of input) -->
+      <div class="form-group" *ngIf="transaction.type">
+        <label for="fromAccount">Select From Account</label>
+        <select id="fromAccount"
+                name="fromAccount"
+                [(ngModel)]="transaction.fromAccount"
+                #fromAccount="ngModel"
+                required>
+          <option value="" disabled>Select your account</option>
+          <option *ngFor="let acc of accounts" [value]="acc.account_id">
+            {{ acc.type }} - {{ acc.account_id }}
+          </option>
+        </select>
+        <small class="error" *ngIf="fromAccount.invalid && fromAccount.touched">
+          Please select an account.
+        </small>
+      </div>
+  
+      <!-- To Account (Transfer only) -->
+      <div *ngIf="transaction.type">
+        <div class="form-group">
+          <label for="toAccount">To Account Number</label>
+          <input type="text"
+                 id="toAccount"
+                 name="toAccount"
+                 placeholder="Enter recipient account number"
+                 [(ngModel)]="transaction.toAccount"
+                 #toAccount="ngModel"
+                 required />
+          <small class="error" *ngIf="toAccount.invalid && toAccount.touched">
+            To Account Number is required.
+          </small>
+        </div>
+  
+        <!-- Confirm To Account -->
+        <div class="form-group">
+          <label for="confirmToAccount">Confirm To Account Number</label>
+          <input type="text"
+                 id="confirmToAccount"
+                 name="confirmToAccount"
+                 placeholder="Re-enter recipient account number"
+                 [(ngModel)]="transaction.confirmToAccount"
+                 #confirmToAccount="ngModel"
+                 required />
+          <small class="error" *ngIf="confirmToAccount.invalid && confirmToAccount.touched">
+            Confirm To Account Number is required.
+          </small>
+          <small class="error" *ngIf="transaction.confirmToAccount && transaction.confirmToAccount !== transaction.toAccount">
+            To Account numbers do not match.
+          </small>
+        </div>
+      </div>
+  
+      <!-- Amount -->
+      <div class="form-group" >
+        <label for="amount">Amount</label>
+        <input type="number"
+               id="amount"
+               name="amount"
+               placeholder="Enter amount"
+               [(ngModel)]="transaction.amount"
+               #amount="ngModel"
+               required
+               min="1" />
+        <small class="error" *ngIf="amount.invalid && amount.touched">
+          Amount must be at least 1.
+        </small>
+      </div>
+  
+      <!-- Submit -->
+      <button type="submit"
+        [disabled]="txnForm.invalid || !isValidMatch()">
+        Submit Transaction
+      </button>
+    </form>
+</div>

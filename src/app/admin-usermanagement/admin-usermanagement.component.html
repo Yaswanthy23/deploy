@@ -1,0 +1,121 @@
+<app-admin-nav-bar></app-admin-nav-bar>
+
+<div class="container my-4">
+    <div class="card shadow user-card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 text-white">User Management</h4>
+        <button class="btn btn-light btn-sm add-btn" (click)="addusers()">
+          <i class="bi bi-person-plus"></i> Add users
+        </button>
+      </div>
+  
+
+      <div class="p-3 d-flex justify-content-end">
+        <input type="text"
+               [(ngModel)]="searchTerm"
+               (input)="filterUsers()"
+               placeholder="Search by ID, Username, Email..."
+               class="form-control search-input">
+      </div>
+  
+    
+      <div class="card-body table-responsive">
+        <table *ngIf="!selectedUser" class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Role_ID</th>
+              <th>Username</th>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Created At</th>
+              <th>Account Status</th>
+              <th class="text-center">Modify</th>
+              <th class="text-center">Active & Inactive</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of paginatedUsers">
+              <td>{{ user.user_id }}</td>
+              <td>{{user.role_id}}</td>
+              <td>{{ user.username }}</td>
+              <td>{{ user.firstname }}</td>
+              <td>{{ user.lastname }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.phone }}</td>
+              <td>{{ user.created_at }}</td>
+              <td>{{ user.status }}</td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-primary me-2" (click)="modifyUser(user)">
+                  <i class="bi bi-pencil-square"></i> Modify
+                </button>
+              </td>
+              <td *ngIf="user.status" class="text-center">
+                <button class="btn btn-sm btn-outline-danger" (click)="makeInactive(user) ">
+                  <i class="bi bi-person-x"></i> Inactive
+                </button>
+              </td>
+              <td *ngIf="!user.status" class="text-center">
+                <button class="btn btn-sm btn-outline-danger" (click)="Active(user) ">
+                  <i class="bi bi-person-x"></i> Active
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="paginatedUsers.length === 0">
+              <td colspan="10" class="text-center text-muted">No users found</td>
+            </tr>
+          </tbody>
+        </table>
+     
+
+        
+      
+ 
+        <div *ngIf="selectedUser" class="card p-3 mt-3 shadow-sm">
+          <h5>Edit User</h5>
+          <form (ngSubmit)="submitEdit()" #editForm="ngForm">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-control"
+                       [(ngModel)]="selectedUser.firstname"
+                       name="firstname" required />
+              </div>
+      
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-control"
+                       [(ngModel)]="selectedUser.lastname"
+                       name="lastname" required />
+              </div>
+      
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control"
+                       [(ngModel)]="selectedUser.email"
+                       name="email" required />
+              </div>
+      
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" class="form-control"
+                       [(ngModel)]="selectedUser.phone"
+                       name="phone" maxlength="10" minlength="10" />
+              </div>
+      
+              <div class="col-md-6 mb-3">
+                
+              </div>
+            </div>
+      
+            <button type="submit" class="btn btn-success" [disabled]="editForm.invalid">
+              Submit
+            </button>
+            <button type="button" class="btn btn-secondary ms-2" (click)="cancelEdit()">
+              Cancel
+            </button>
+          </form>
+        </div>
+      </div>
